@@ -1,0 +1,53 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: portfolio-backend
+  main:
+    lazy-initialization: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/portfolio_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      idle-timeout: 30000
+      connection-timeout: 20000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+app:
+  jwt:
+    # Must be at least 32 characters in production
+    secret: ${JWT_SECRET:change-this-dev-only-jwt-secret-key-at-least-32-bytes-long}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000} # 7 days
+  admin:
+    email: ${ADMIN_EMAIL:sumeshshinde9@gmail.com}
+    name: ${ADMIN_NAME:Sumesh Shinde}
+    # Only used on first boot when admin_users table is empty
+    initial-password: ${ADMIN_INITIAL_PASSWORD:ChangeMe@123}
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174,https://portfolio-sumesh.vercel.app}
+  publish:
+    github-token: ${GITHUB_TOKEN:}
+    github-repo: ${GITHUB_REPO:} # e.g. Sumesh-Shinde/new-portfolio
+    github-branch: ${GITHUB_BRANCH:main}
+    snapshot-path: ${GITHUB_SNAPSHOT_PATH:public/portfolio-snapshot.json}
+    vercel-deploy-hook-url: ${VERCEL_DEPLOY_HOOK_URL:}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
